@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Services — Forma Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,200;0,300;0,400;0,500;1,200;1,300&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F0EEE9;--border:#D6D2CC;--sub:#8A8480;--main:#2C2A28;--strong:#111010;--white:#FDFCFB;}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--main);font-family:'DM Sans',sans-serif;font-weight:300;overflow-x:hidden;cursor:none;}
+.cursor{position:fixed;width:8px;height:8px;background:var(--strong);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:width 0.2s,height 0.2s;}
+.cursor-ring{position:fixed;width:32px;height:32px;border:1px solid var(--main);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:all 0.12s ease;opacity:0.5;}
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:24px 48px;background:rgba(240,238,233,0);backdrop-filter:blur(0px);-webkit-backdrop-filter:blur(0px);border-bottom:1px solid transparent;transition:background 0.4s ease,backdrop-filter 0.4s ease,border-color 0.4s ease;}nav.scrolled{background:rgba(240,238,233,0.88);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-bottom:1px solid rgba(214,210,204,0.6);}
+.nav-logo{font-family:'DM Serif Display',serif;font-size:18px;letter-spacing:0.04em;color:var(--strong);text-decoration:none;}
+.nav-links{display:flex;gap:36px;list-style:none;}
+.nav-links a{font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:var(--sub);text-decoration:none;transition:color 0.2s;}
+.nav-links a:hover,.nav-links a.active{color:var(--strong);}
+.nav-contact{font-size:11px;letter-spacing:0.15em;text-transform:uppercase;color:var(--strong);text-decoration:none;border-bottom:1px solid var(--strong);padding-bottom:2px;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:translateY(0);}}
+.page-hero{padding:160px 48px 80px;border-bottom:1px solid var(--border);}
+.page-eyebrow{font-size:10px;letter-spacing:0.4em;text-transform:uppercase;color:var(--sub);margin-bottom:24px;opacity:0;animation:fadeUp 1s 0.3s forwards;}
+.page-title{font-family:'DM Serif Display',serif;font-size:clamp(56px,10vw,140px);line-height:1;letter-spacing:-0.03em;color:var(--strong);opacity:0;animation:fadeUp 1s 0.5s forwards;}
+.page-title em{font-style:italic;color:var(--sub);}
+.section-label{font-size:9px;letter-spacing:0.4em;text-transform:uppercase;color:var(--sub);margin-bottom:64px;display:flex;align-items:center;gap:16px;}
+.section-label::before{content:'';width:32px;height:1px;background:var(--border);}
+
+/* SERVICE LIST */
+.service-list{border-top:1px solid var(--border);}
+.service-row{display:grid;grid-template-columns:80px 1fr 1fr auto;gap:48px;align-items:start;padding:64px 48px;border-bottom:1px solid var(--border);transition:background 0.3s;}
+.service-row:hover{background:var(--white);}
+.service-row-num{font-family:'DM Serif Display',serif;font-size:40px;color:var(--border);line-height:1;}
+.service-row-title{font-family:'DM Serif Display',serif;font-size:clamp(28px,4vw,48px);line-height:1.1;letter-spacing:-0.02em;color:var(--strong);}
+.service-row-title em{font-style:italic;color:var(--sub);}
+.service-row-body{font-size:14px;line-height:2;color:var(--sub);padding-top:8px;}
+.service-row-items{padding-top:8px;}
+.service-row-items li{font-size:12px;letter-spacing:0.05em;color:var(--sub);line-height:2.2;list-style:none;border-bottom:1px solid var(--border);padding:4px 0;}
+.service-row-items li:last-child{border-bottom:none;}
+
+/* PROCESS */
+.process-section{background:var(--strong);padding:120px 48px;}
+.process-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(255,255,255,0.1);margin-top:64px;}
+.process-step{padding:48px 40px;}
+.process-num{font-family:'DM Serif Display',serif;font-size:56px;color:rgba(255,255,255,0.15);line-height:1;margin-bottom:24px;}
+.process-title{font-size:16px;font-weight:400;color:var(--white);margin-bottom:16px;}
+.process-body{font-size:13px;line-height:1.9;color:rgba(255,255,255,0.4);}
+
+/* CTA */
+.cta-section{padding:120px 48px;text-align:center;}
+.cta-heading{font-family:'DM Serif Display',serif;font-size:clamp(40px,7vw,96px);line-height:1.05;letter-spacing:-0.02em;color:var(--strong);margin-bottom:48px;}
+.cta-heading em{font-style:italic;color:var(--sub);}
+.cta-btn{display:inline-block;font-size:11px;letter-spacing:0.25em;text-transform:uppercase;color:var(--strong);text-decoration:none;border:1px solid var(--main);padding:20px 48px;transition:all 0.3s;}
+.cta-btn:hover{background:var(--strong);color:var(--white);}
+
+footer{display:flex;justify-content:space-between;align-items:center;padding:32px 48px;border-top:1px solid var(--border);flex-wrap:wrap;gap:16px;}
+.footer-logo{font-family:'DM Serif Display',serif;font-size:16px;color:var(--strong);text-decoration:none;letter-spacing:0.04em;}
+.footer-nav{display:flex;gap:32px;list-style:none;}
+.footer-nav a{font-size:11px;letter-spacing:0.15em;text-transform:uppercase;color:var(--sub);text-decoration:none;transition:color 0.2s;}
+.footer-nav a:hover{color:var(--strong);}
+.footer-copy{font-size:11px;color:var(--sub);}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity 0.8s ease,transform 0.8s ease;}
+.reveal.visible{opacity:1;transform:translateY(0);}
+@media(max-width:768px){
+  nav{padding:20px 24px;}.nav-links{display:none;}
+  .page-hero{padding:120px 24px 64px;}
+  .service-row{grid-template-columns:1fr;gap:24px;padding:48px 24px;}
+  .process-grid{grid-template-columns:1fr;}
+  .cta-section{padding:80px 24px;}
+  footer{flex-direction:column;gap:24px;text-align:center;padding:40px 24px;}
+  .footer-nav{flex-wrap:wrap;justify-content:center;}
+}
+</style>
+</head>
+<body>
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+<nav>
+  <a href="index.html" class="nav-logo">Forma.</a>
+  <ul class="nav-links">
+    <li><a href="about.html">About</a></li>
+    <li><a href="services.html" class="active">Services</a></li>
+    <li><a href="works.html">Works</a></li>
+    <li><a href="news.html">News</a></li>
+    <li><a href="careers.html">Careers</a></li>
+  </ul>
+  <a href="contact.html" class="nav-contact">Contact</a>
+</nav>
+
+<div class="page-hero">
+  <div class="page-eyebrow">What we do</div>
+  <h1 class="page-title">Our<br><em>Services.</em></h1>
+</div>
+
+<div class="service-list">
+  <div class="service-row reveal">
+    <div class="service-row-num">01</div>
+    <div class="service-row-title">Brand<br><em>Identity</em></div>
+    <div class="service-row-body">We create visual identities that are distinctive, coherent, and built to work across every touchpoint — from digital to print to environmental.</div>
+    <ul class="service-row-items">
+      <li>Logo & Logomark</li>
+      <li>Colour Systems</li>
+      <li>Typography</li>
+      <li>Brand Guidelines</li>
+      <li>Print & Collateral</li>
+    </ul>
+  </div>
+  <div class="service-row reveal">
+    <div class="service-row-num">02</div>
+    <div class="service-row-title">Web Design<br><em>& Dev</em></div>
+    <div class="service-row-body">Websites and digital products that combine strategic clarity with technical precision. Fast, accessible, and built to convert.</div>
+    <ul class="service-row-items">
+      <li>UX / UI Design</li>
+      <li>Front-end Development</li>
+      <li>CMS Integration</li>
+      <li>Performance Optimisation</li>
+      <li>Accessibility</li>
+    </ul>
+  </div>
+  <div class="service-row reveal">
+    <div class="service-row-num">03</div>
+    <div class="service-row-title">Digital<br><em>Strategy</em></div>
+    <div class="service-row-body">Research, positioning, and messaging frameworks that give your brand a clear and defensible place in the market.</div>
+    <ul class="service-row-items">
+      <li>Market Research</li>
+      <li>Brand Positioning</li>
+      <li>Messaging Architecture</li>
+      <li>Content Strategy</li>
+      <li>Go-to-Market Planning</li>
+    </ul>
+  </div>
+  <div class="service-row reveal">
+    <div class="service-row-num">04</div>
+    <div class="service-row-title">Motion<br><em>& Film</em></div>
+    <div class="service-row-body">Animation, motion design, and video production that bring brands to life in the moments that matter most.</div>
+    <ul class="service-row-items">
+      <li>Motion Graphics</li>
+      <li>UI Animation</li>
+      <li>Brand Films</li>
+      <li>Social Content</li>
+      <li>Explainer Videos</li>
+    </ul>
+  </div>
+</div>
+
+<div class="process-section">
+  <div class="section-label" style="color:rgba(255,255,255,0.4)"><span style="display:inline-block;width:32px;height:1px;background:rgba(255,255,255,0.2);margin-right:16px;vertical-align:middle;"></span>How we work</div>
+  <div class="process-grid">
+    <div class="process-step reveal">
+      <div class="process-num">01</div>
+      <div class="process-title">Discover</div>
+      <div class="process-body">We start with deep listening — understanding your business, audience, competitive landscape, and goals before we touch a single pixel.</div>
+    </div>
+    <div class="process-step reveal">
+      <div class="process-num">02</div>
+      <div class="process-title">Define</div>
+      <div class="process-body">Strategy before aesthetics. We establish a clear positioning, messaging hierarchy, and creative direction that everything else builds on.</div>
+    </div>
+    <div class="process-step reveal">
+      <div class="process-num">03</div>
+      <div class="process-title">Design</div>
+      <div class="process-body">From concepts to final assets, we design with intention and precision — testing, refining, and pushing until the work is genuinely excellent.</div>
+    </div>
+    <div class="process-step reveal">
+      <div class="process-num">04</div>
+      <div class="process-title">Deliver</div>
+      <div class="process-body">A smooth handover with full documentation, training, and ongoing support. We don't disappear after launch — we're partners for the long term.</div>
+    </div>
+  </div>
+</div>
+
+<div class="cta-section">
+  <h2 class="cta-heading reveal">Have a project<br>in <em>mind?</em></h2>
+  <a href="contact.html" class="cta-btn reveal">Start a conversation →</a>
+</div>
+
+<footer>
+  <a href="index.html" class="footer-logo">Forma.</a>
+  <ul class="footer-nav">
+    <li><a href="about.html">About</a></li>
+    <li><a href="services.html">Services</a></li>
+    <li><a href="works.html">Works</a></li>
+    <li><a href="news.html">News</a></li>
+    <li><a href="careers.html">Careers</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+  <p class="footer-copy">© 2026 Forma Studio. All rights reserved.</p>
+</footer>
+<script>
+const nav=document.querySelector('nav');window.addEventListener('scroll',()=>{nav.classList.toggle('scrolled',window.scrollY>40);});const cursor=document.getElementById('cursor'),ring=document.getElementById('cursorRing');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cursor.style.left=mx+'px';cursor.style.top=my+'px';});
+function animRing(){rx+=(mx-rx)*0.12;ry+=(my-ry)*0.12;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(animRing);}
+animRing();
+document.querySelectorAll('a,button').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{cursor.style.width='16px';cursor.style.height='16px';ring.style.width='48px';ring.style.height='48px';});
+  el.addEventListener('mouseleave',()=>{cursor.style.width='8px';cursor.style.height='8px';ring.style.width='32px';ring.style.height='32px';});
+});
+const reveals=document.querySelectorAll('.reveal');
+const observer=new IntersectionObserver(entries=>{entries.forEach((e,i)=>{if(e.isIntersecting){setTimeout(()=>e.target.classList.add('visible'),i*80);observer.unobserve(e.target);}});},{threshold:0.1});
+reveals.forEach(el=>observer.observe(el));
+</script>
+</body>
+</html>

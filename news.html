@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>News — Forma Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,200;0,300;0,400;0,500;1,200;1,300&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F0EEE9;--border:#D6D2CC;--sub:#8A8480;--main:#2C2A28;--strong:#111010;--white:#FDFCFB;}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--main);font-family:'DM Sans',sans-serif;font-weight:300;overflow-x:hidden;cursor:none;}
+.cursor{position:fixed;width:8px;height:8px;background:var(--strong);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:width 0.2s,height 0.2s;}
+.cursor-ring{position:fixed;width:32px;height:32px;border:1px solid var(--main);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:all 0.12s ease;opacity:0.5;}
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:24px 48px;background:rgba(240,238,233,0);backdrop-filter:blur(0px);-webkit-backdrop-filter:blur(0px);border-bottom:1px solid transparent;transition:background 0.4s ease,backdrop-filter 0.4s ease,border-color 0.4s ease;}nav.scrolled{background:rgba(240,238,233,0.88);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-bottom:1px solid rgba(214,210,204,0.6);}
+.nav-logo{font-family:'DM Serif Display',serif;font-size:18px;letter-spacing:0.04em;color:var(--strong);text-decoration:none;}
+.nav-links{display:flex;gap:36px;list-style:none;}
+.nav-links a{font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:var(--sub);text-decoration:none;transition:color 0.2s;}
+.nav-links a:hover,.nav-links a.active{color:var(--strong);}
+.nav-contact{font-size:11px;letter-spacing:0.15em;text-transform:uppercase;color:var(--strong);text-decoration:none;border-bottom:1px solid var(--strong);padding-bottom:2px;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:translateY(0);}}
+.page-hero{padding:160px 48px 80px;border-bottom:1px solid var(--border);}
+.page-eyebrow{font-size:10px;letter-spacing:0.4em;text-transform:uppercase;color:var(--sub);margin-bottom:24px;opacity:0;animation:fadeUp 1s 0.3s forwards;}
+.page-title{font-family:'DM Serif Display',serif;font-size:clamp(56px,10vw,140px);line-height:1;letter-spacing:-0.03em;color:var(--strong);opacity:0;animation:fadeUp 1s 0.5s forwards;}
+.page-title em{font-style:italic;color:var(--sub);}
+
+.news-full-list{list-style:none;padding:0 48px;}
+.news-item{display:grid;grid-template-columns:120px 100px 1fr 24px;align-items:center;gap:24px;padding:28px 0;border-top:1px solid var(--border);text-decoration:none;color:var(--main);transition:background 0.2s;}
+.news-item:last-child{border-bottom:1px solid var(--border);}
+.news-item:hover .news-title-text{text-decoration:underline;}
+.news-date{font-size:12px;color:var(--sub);letter-spacing:0.05em;}
+.news-cat{font-size:9px;letter-spacing:0.25em;text-transform:uppercase;color:var(--sub);border:1px solid var(--border);padding:4px 10px;width:fit-content;}
+.news-title-text{font-size:15px;font-weight:300;}
+.news-arrow{font-size:16px;color:var(--sub);text-align:right;}
+
+footer{display:flex;justify-content:space-between;align-items:center;padding:32px 48px;border-top:1px solid var(--border);flex-wrap:wrap;gap:16px;margin-top:80px;}
+.footer-logo{font-family:'DM Serif Display',serif;font-size:16px;color:var(--strong);text-decoration:none;letter-spacing:0.04em;}
+.footer-nav{display:flex;gap:32px;list-style:none;}
+.footer-nav a{font-size:11px;letter-spacing:0.15em;text-transform:uppercase;color:var(--sub);text-decoration:none;transition:color 0.2s;}
+.footer-nav a:hover{color:var(--strong);}
+.footer-copy{font-size:11px;color:var(--sub);}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity 0.8s ease,transform 0.8s ease;}
+.reveal.visible{opacity:1;transform:translateY(0);}
+@media(max-width:768px){
+  nav{padding:20px 24px;}.nav-links{display:none;}
+  .page-hero{padding:120px 24px 64px;}
+  .news-full-list{padding:0 24px;}
+  .news-item{grid-template-columns:1fr;gap:8px;}
+  .news-cat,.news-arrow{display:none;}
+  footer{flex-direction:column;gap:24px;text-align:center;padding:40px 24px;}
+  .footer-nav{flex-wrap:wrap;justify-content:center;}
+}
+</style>
+</head>
+<body>
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+<nav>
+  <a href="index.html" class="nav-logo">Forma.</a>
+  <ul class="nav-links">
+    <li><a href="about.html">About</a></li>
+    <li><a href="services.html">Services</a></li>
+    <li><a href="works.html">Works</a></li>
+    <li><a href="news.html" class="active">News</a></li>
+    <li><a href="careers.html">Careers</a></li>
+  </ul>
+  <a href="contact.html" class="nav-contact">Contact</a>
+</nav>
+
+<div class="page-hero">
+  <div class="page-eyebrow">Updates & stories</div>
+  <h1 class="page-title">Studio<br><em>News.</em></h1>
+</div>
+
+<ul class="news-full-list">
+  <li><a href="news-single.html" class="news-item reveal">
+    <span class="news-date">2026.04.10</span>
+    <span class="news-cat">Award</span>
+    <span class="news-title-text">Forma wins Brand Identity of the Year at the Design Week Awards 2026</span>
+    <span class="news-arrow">→</span>
+  </a></li>
+  <li><a href="news-single.html" class="news-item reveal">
+    <span class="news-date">2026.03.22</span>
+    <span class="news-cat">Work</span>
+    <span class="news-title-text">New case study: Repositioning a legacy finance brand for the next generation of clients</span>
+    <span class="news-arrow">→</span>
+  </a></li>
+  <li><a href="news-single.html" class="news-item reveal">
+    <span class="news-date">2026.02.14</span>
+    <span class="news-cat">Press</span>
+    <span class="news-title-text">Forma Studio featured in Offscreen Magazine Issue 18 — The Tools We Use</span>
+    <span class="news-arrow">→</span>
+  </a></li>
+  <li><a href="news-single.html" class="news-item reveal">
+    <span class="news-date">2026.01.05</span>
+    <span class="news-cat">Hiring</span>
+    <span class="news-title-text">We are hiring — Senior Designer and Front-end Developer positions now open</span>
+    <span class="news-arrow">→</span>
+  </a></li>
+  <li><a href="news-single.html" class="news-item reveal">
+    <span class="news-date">2025.11.30</span>
+    <span class="news-cat">Work</span>
+    <span class="news-title-text">Forma completes rebrand for Meridian Consulting — full case study now live</span>
+    <span class="news-arrow">→</span>
+  </a></li>
+  <li><a href="news-single.html" class="news-item reveal">
+    <span class="news-date">2025.10.15</span>
+    <span class="news-cat">Studio</span>
+    <span class="news-title-text">Reflecting on eight years: what we have learned about doing great creative work</span>
+    <span class="news-arrow">→</span>
+  </a></li>
+  <li><a href="news-single.html" class="news-item reveal">
+    <span class="news-date">2025.09.02</span>
+    <span class="news-cat">Press</span>
+    <span class="news-title-text">Creative Boom names Forma Studio one of the top independent agencies to watch in 2025</span>
+    <span class="news-arrow">→</span>
+  </a></li>
+  <li><a href="news-single.html" class="news-item reveal">
+    <span class="news-date">2025.07.20</span>
+    <span class="news-cat">Work</span>
+    <span class="news-title-text">Velos launch microsite live — motion-first digital experience for a new EV brand</span>
+    <span class="news-arrow">→</span>
+  </a></li>
+</ul>
+
+<footer>
+  <a href="index.html" class="footer-logo">Forma.</a>
+  <ul class="footer-nav">
+    <li><a href="about.html">About</a></li>
+    <li><a href="services.html">Services</a></li>
+    <li><a href="works.html">Works</a></li>
+    <li><a href="news.html">News</a></li>
+    <li><a href="careers.html">Careers</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+  <p class="footer-copy">© 2026 Forma Studio. All rights reserved.</p>
+</footer>
+<script>
+const nav=document.querySelector('nav');window.addEventListener('scroll',()=>{nav.classList.toggle('scrolled',window.scrollY>40);});const cursor=document.getElementById('cursor'),ring=document.getElementById('cursorRing');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cursor.style.left=mx+'px';cursor.style.top=my+'px';});
+function animRing(){rx+=(mx-rx)*0.12;ry+=(my-ry)*0.12;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(animRing);}
+animRing();
+document.querySelectorAll('a,button').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{cursor.style.width='16px';cursor.style.height='16px';ring.style.width='48px';ring.style.height='48px';});
+  el.addEventListener('mouseleave',()=>{cursor.style.width='8px';cursor.style.height='8px';ring.style.width='32px';ring.style.height='32px';});
+});
+const reveals=document.querySelectorAll('.reveal');
+const observer=new IntersectionObserver(entries=>{entries.forEach((e,i)=>{if(e.isIntersecting){setTimeout(()=>e.target.classList.add('visible'),i*80);observer.unobserve(e.target);}});},{threshold:0.1});
+reveals.forEach(el=>observer.observe(el));
+</script>
+</body>
+</html>

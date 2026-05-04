@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About — Forma Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,200;0,300;0,400;0,500;1,200;1,300&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root { --bg:#F0EEE9; --border:#D6D2CC; --sub:#8A8480; --main:#2C2A28; --strong:#111010; --white:#FDFCFB; }
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--main);font-family:'DM Sans',sans-serif;font-weight:300;overflow-x:hidden;cursor:none;}
+.cursor{position:fixed;width:8px;height:8px;background:var(--strong);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:width 0.2s,height 0.2s;}
+.cursor-ring{position:fixed;width:32px;height:32px;border:1px solid var(--main);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:all 0.12s ease;opacity:0.5;}
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:24px 48px;background:rgba(240,238,233,0);backdrop-filter:blur(0px);-webkit-backdrop-filter:blur(0px);border-bottom:1px solid transparent;transition:background 0.4s ease,backdrop-filter 0.4s ease,border-color 0.4s ease;}nav.scrolled{background:rgba(240,238,233,0.88);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-bottom:1px solid rgba(214,210,204,0.6);}
+.nav-logo{font-family:'DM Serif Display',serif;font-size:18px;letter-spacing:0.04em;color:var(--strong);text-decoration:none;}
+.nav-links{display:flex;gap:36px;list-style:none;}
+.nav-links a{font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:var(--sub);text-decoration:none;transition:color 0.2s;}
+.nav-links a:hover,.nav-links a.active{color:var(--strong);}
+.nav-contact{font-size:11px;letter-spacing:0.15em;text-transform:uppercase;color:var(--strong);text-decoration:none;border-bottom:1px solid var(--strong);padding-bottom:2px;}
+
+/* PAGE HERO */
+.page-hero{padding:160px 48px 80px;border-bottom:1px solid var(--border);}
+.page-eyebrow{font-size:10px;letter-spacing:0.4em;text-transform:uppercase;color:var(--sub);margin-bottom:24px;opacity:0;animation:fadeUp 1s 0.3s forwards;}
+.page-title{font-family:'DM Serif Display',serif;font-size:clamp(56px,10vw,140px);line-height:1;letter-spacing:-0.03em;color:var(--strong);opacity:0;animation:fadeUp 1s 0.5s forwards;}
+.page-title em{font-style:italic;color:var(--sub);}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:translateY(0);}}
+
+/* INTRO */
+.about-intro{padding:120px 48px;display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start;}
+.about-intro-heading{font-family:'DM Serif Display',serif;font-size:clamp(32px,4vw,56px);line-height:1.1;letter-spacing:-0.02em;color:var(--strong);margin-bottom:0;}
+.about-intro-heading em{font-style:italic;color:var(--sub);}
+.about-intro-body p{font-size:15px;line-height:2;color:var(--sub);margin-bottom:24px;}
+.about-intro-body p:last-child{margin-bottom:0;}
+
+/* VALUES */
+.values-section{background:var(--white);padding:120px 48px;}
+.section-label{font-size:9px;letter-spacing:0.4em;text-transform:uppercase;color:var(--sub);margin-bottom:64px;display:flex;align-items:center;gap:16px;}
+.section-label::before{content:'';width:32px;height:1px;background:var(--border);}
+.values-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);margin-top:64px;}
+.value-item{background:var(--white);padding:48px 40px;}
+.value-num{font-family:'DM Serif Display',serif;font-size:40px;color:var(--border);line-height:1;margin-bottom:24px;}
+.value-title{font-size:18px;font-weight:400;color:var(--strong);margin-bottom:16px;}
+.value-body{font-size:13px;line-height:1.9;color:var(--sub);}
+
+/* TEAM */
+.team-section{padding:120px 48px;}
+.team-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border);margin-top:64px;}
+.team-member{background:var(--bg);padding:40px 32px;}
+.team-photo{width:100%;aspect-ratio:1;background:var(--border);margin-bottom:24px;overflow:hidden;}
+.team-photo img{width:100%;height:100%;object-fit:cover;display:block;}
+.team-name{font-size:16px;font-weight:400;color:var(--strong);margin-bottom:6px;}
+.team-role{font-size:11px;letter-spacing:0.15em;text-transform:uppercase;color:var(--sub);}
+
+/* STATS */
+.stats-section{background:var(--strong);padding:120px 48px;}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(255,255,255,0.1);margin-top:64px;}
+.stat-item{padding:48px 40px;}
+.stat-num{font-family:'DM Serif Display',serif;font-size:64px;letter-spacing:-0.03em;color:var(--white);line-height:1;margin-bottom:12px;}
+.stat-num span{font-size:28px;}
+.stat-label{font-size:11px;letter-spacing:0.2em;text-transform:uppercase;color:rgba(255,255,255,0.4);}
+
+footer{display:flex;justify-content:space-between;align-items:center;padding:32px 48px;border-top:1px solid var(--border);flex-wrap:wrap;gap:16px;}
+.footer-logo{font-family:'DM Serif Display',serif;font-size:16px;color:var(--strong);text-decoration:none;letter-spacing:0.04em;}
+.footer-nav{display:flex;gap:32px;list-style:none;}
+.footer-nav a{font-size:11px;letter-spacing:0.15em;text-transform:uppercase;color:var(--sub);text-decoration:none;transition:color 0.2s;}
+.footer-nav a:hover{color:var(--strong);}
+.footer-copy{font-size:11px;color:var(--sub);}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity 0.8s ease,transform 0.8s ease;}
+.reveal.visible{opacity:1;transform:translateY(0);}
+@media(max-width:768px){
+  nav{padding:20px 24px;}.nav-links{display:none;}
+  .page-hero,.about-intro,.values-section,.team-section,.stats-section{padding:80px 24px;}
+  .page-hero{padding-top:120px;}
+  .about-intro,.values-grid,.team-grid,.stats-grid{grid-template-columns:1fr;}
+  footer{flex-direction:column;gap:24px;text-align:center;padding:40px 24px;}
+  .footer-nav{flex-wrap:wrap;justify-content:center;}
+}
+</style>
+</head>
+<body>
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+<nav>
+  <a href="index.html" class="nav-logo">Forma.</a>
+  <ul class="nav-links">
+    <li><a href="about.html" class="active">About</a></li>
+    <li><a href="services.html">Services</a></li>
+    <li><a href="works.html">Works</a></li>
+    <li><a href="news.html">News</a></li>
+    <li><a href="careers.html">Careers</a></li>
+  </ul>
+  <a href="contact.html" class="nav-contact">Contact</a>
+</nav>
+
+<div class="page-hero">
+  <div class="page-eyebrow">Who we are</div>
+  <h1 class="page-title">About<br><em>Forma.</em></h1>
+</div>
+
+<div class="about-intro">
+  <div class="about-intro-left reveal">
+    <h2 class="about-intro-heading">An independent studio<br>built on <em>conviction.</em></h2>
+  </div>
+  <div class="about-intro-body reveal">
+    <p>Founded in 2018, Forma Studio is a creative agency specialising in brand identity, digital design, and strategic communication. We are based in London, with clients across Europe, North America, and Asia.</p>
+    <p>We believe that the best work comes from genuine understanding — of a client's business, their audience, and the cultural context they operate within. Our process is collaborative, rigorous, and always anchored in clarity of purpose.</p>
+    <p>We are a team of strategists, designers, and technologists who are deeply committed to craft. Every detail matters, because every detail communicates something.</p>
+  </div>
+</div>
+
+<div class="values-section">
+  <div class="section-label">Our Values</div>
+  <div class="values-grid">
+    <div class="value-item reveal">
+      <div class="value-num">01</div>
+      <h3 class="value-title">Clarity over complexity</h3>
+      <p class="value-body">We resist the temptation to add more. The most powerful design is often the most restrained — clear, confident, and nothing more than it needs to be.</p>
+    </div>
+    <div class="value-item reveal">
+      <div class="value-num">02</div>
+      <h3 class="value-title">Craft in every detail</h3>
+      <p class="value-body">We sweat the small stuff. Kerning, colour temperature, micro-interactions — these details are invisible when right and glaring when wrong.</p>
+    </div>
+    <div class="value-item reveal">
+      <div class="value-num">03</div>
+      <h3 class="value-title">Honest collaboration</h3>
+      <p class="value-body">We tell clients what we actually think, not what they want to hear. That honesty is what makes our partnerships productive and our work better.</p>
+    </div>
+  </div>
+</div>
+
+<div class="team-section">
+  <div class="section-label">The Team</div>
+  <div class="team-grid">
+    <div class="team-member reveal">
+      <div class="team-photo"><img src="assets/svg/team-placeholder.svg" alt="Eleanor Shaw"></div>
+      <div class="team-name">Eleanor Shaw</div>
+      <div class="team-role">Founder & Creative Director</div>
+    </div>
+    <div class="team-member reveal">
+      <div class="team-photo"><img src="assets/svg/team-placeholder.svg" alt="Marcus Johansson"></div>
+      <div class="team-name">Marcus Johansson</div>
+      <div class="team-role">Head of Strategy</div>
+    </div>
+    <div class="team-member reveal">
+      <div class="team-photo"><img src="assets/svg/team-placeholder.svg" alt="Aiko Tanaka"></div>
+      <div class="team-name">Aiko Tanaka</div>
+      <div class="team-role">Senior Designer</div>
+    </div>
+    <div class="team-member reveal">
+      <div class="team-photo"><img src="assets/svg/team-placeholder.svg" alt="Rafael Mendes"></div>
+      <div class="team-name">Rafael Mendes</div>
+      <div class="team-role">Lead Developer</div>
+    </div>
+  </div>
+</div>
+
+<div class="stats-section">
+  <div class="section-label" style="color:rgba(255,255,255,0.4)"><span style="background:rgba(255,255,255,0.2);width:32px;height:1px;display:inline-block;margin-right:16px;"></span>By the numbers</div>
+  <div class="stats-grid">
+    <div class="stat-item reveal">
+      <div class="stat-num">200<span>+</span></div>
+      <div class="stat-label">Projects delivered</div>
+    </div>
+    <div class="stat-item reveal">
+      <div class="stat-num">8<span>yrs</span></div>
+      <div class="stat-label">In business</div>
+    </div>
+    <div class="stat-item reveal">
+      <div class="stat-num">14<span></span></div>
+      <div class="stat-label">Countries served</div>
+    </div>
+    <div class="stat-item reveal">
+      <div class="stat-num">98<span>%</span></div>
+      <div class="stat-label">Client retention</div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <a href="index.html" class="footer-logo">Forma.</a>
+  <ul class="footer-nav">
+    <li><a href="about.html">About</a></li>
+    <li><a href="services.html">Services</a></li>
+    <li><a href="works.html">Works</a></li>
+    <li><a href="news.html">News</a></li>
+    <li><a href="careers.html">Careers</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+  <p class="footer-copy">© 2026 Forma Studio. All rights reserved.</p>
+</footer>
+<script>
+const nav=document.querySelector('nav');window.addEventListener('scroll',()=>{nav.classList.toggle('scrolled',window.scrollY>40);});const cursor=document.getElementById('cursor'),ring=document.getElementById('cursorRing');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cursor.style.left=mx+'px';cursor.style.top=my+'px';});
+function animRing(){rx+=(mx-rx)*0.12;ry+=(my-ry)*0.12;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(animRing);}
+animRing();
+document.querySelectorAll('a,button').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{cursor.style.width='16px';cursor.style.height='16px';ring.style.width='48px';ring.style.height='48px';});
+  el.addEventListener('mouseleave',()=>{cursor.style.width='8px';cursor.style.height='8px';ring.style.width='32px';ring.style.height='32px';});
+});
+const reveals=document.querySelectorAll('.reveal');
+const observer=new IntersectionObserver(entries=>{entries.forEach((e,i)=>{if(e.isIntersecting){setTimeout(()=>e.target.classList.add('visible'),i*80);observer.unobserve(e.target);}});},{threshold:0.1});
+reveals.forEach(el=>observer.observe(el));
+</script>
+</body>
+</html>

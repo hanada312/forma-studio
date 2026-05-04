@@ -1,0 +1,20 @@
+<svg viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+  <rect width="800" height="450" fill="#F0EEE9"/>
+  <!-- horizontal lines -->
+  <line x1="0" y1="75"  x2="800" y2="75"  stroke="#D6D2CC" stroke-width="1"/>
+  <line x1="0" y1="150" x2="800" y2="150" stroke="#D6D2CC" stroke-width="1"/>
+  <line x1="0" y1="225" x2="800" y2="225" stroke="#D6D2CC" stroke-width="1"/>
+  <line x1="0" y1="300" x2="800" y2="300" stroke="#D6D2CC" stroke-width="1"/>
+  <line x1="0" y1="375" x2="800" y2="375" stroke="#D6D2CC" stroke-width="1"/>
+  <!-- bold accent line -->
+  <line x1="80" y1="225" x2="720" y2="225" stroke="#111010" stroke-width="2"/>
+  <!-- left block -->
+  <rect x="80" y="150" width="2" height="150" fill="#111010"/>
+  <!-- wordmark -->
+  <text x="400" y="240" font-family="Georgia, serif" font-size="96" fill="#111010" text-anchor="middle" letter-spacing="-4" opacity="0.08">MERIDIAN</text>
+  <text x="400" y="234" font-family="Georgia, serif" font-size="40" fill="#2C2A28" text-anchor="middle" letter-spacing="2" font-style="italic">Meridian</text>
+  <!-- sub -->
+  <text x="400" y="270" font-family="Arial, sans-serif" font-size="9" fill="#8A8480" text-anchor="middle" letter-spacing="5">CONSULTING GROUP</text>
+  <!-- label -->
+  <text x="400" y="415" font-family="Arial, sans-serif" font-size="9" fill="#8A8480" text-anchor="middle" letter-spacing="5">MERIDIAN — BRAND STRATEGY</text>
+</svg>

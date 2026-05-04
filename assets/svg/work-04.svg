@@ -1,0 +1,15 @@
+<svg viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+  <rect width="800" height="450" fill="#FDFCFB"/>
+  <!-- top border -->
+  <rect x="0" y="0" width="800" height="3" fill="#111010"/>
+  <!-- large P -->
+  <text x="80" y="360" font-family="Georgia, serif" font-size="340" fill="#F0EEE9" letter-spacing="-10" opacity="1">P</text>
+  <!-- overlay text -->
+  <text x="80" y="200" font-family="Georgia, serif" font-size="13" fill="#8A8480" letter-spacing="3">AN INDEPENDENT PUBLISHER</text>
+  <text x="80" y="250" font-family="Georgia, serif" font-size="64" fill="#111010" letter-spacing="-2" font-style="italic">Prose</text>
+  <text x="80" y="285" font-family="Arial, sans-serif" font-size="11" fill="#8A8480" letter-spacing="4">EST. 2021 · LONDON</text>
+  <!-- bottom border -->
+  <rect x="0" y="447" width="800" height="3" fill="#111010"/>
+  <!-- label -->
+  <text x="720" y="420" font-family="Arial, sans-serif" font-size="9" fill="#8A8480" text-anchor="end" letter-spacing="4">PROSE — BRAND IDENTITY</text>
+</svg>

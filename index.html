@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Forma Studio — Creative Agency</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,200;0,300;0,400;0,500;1,200;1,300&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:     #F0EEE9;
+  --border: #D6D2CC;
+  --sub:    #8A8480;
+  --main:   #2C2A28;
+  --strong: #111010;
+  --white:  #FDFCFB;
+}
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  color: var(--main);
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 300;
+  overflow-x: hidden;
+  cursor: none;
+}
+
+/* Cursor */
+.cursor {
+  position: fixed; width: 8px; height: 8px;
+  background: var(--strong); border-radius: 50%;
+  pointer-events: none; z-index: 9999;
+  transform: translate(-50%, -50%);
+  transition: width 0.2s, height 0.2s;
+}
+.cursor-ring {
+  position: fixed; width: 32px; height: 32px;
+  border: 1px solid var(--main); border-radius: 50%;
+  pointer-events: none; z-index: 9998;
+  transform: translate(-50%, -50%);
+  transition: all 0.12s ease; opacity: 0.5;
+}
+
+/* NAV */
+nav {
+  position: fixed; top: 0; left: 0; right: 0;
+  z-index: 100; display: flex; align-items: center;
+  justify-content: space-between; padding: 24px 48px;
+  background: rgba(240,238,233,0);
+  backdrop-filter: blur(0px); -webkit-backdrop-filter: blur(0px);
+  border-bottom: 1px solid transparent;
+  transition: background 0.4s ease, backdrop-filter 0.4s ease, border-color 0.4s ease;
+}
+nav.scrolled {
+  background: rgba(240,238,233,0.88);
+  backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(214,210,204,0.6);
+}
+.nav-logo {
+  font-family: 'DM Serif Display', serif; font-size: 18px;
+  letter-spacing: 0.04em; color: var(--strong); text-decoration: none;
+}
+.nav-links { display: flex; gap: 36px; list-style: none; }
+.nav-links a {
+  font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase;
+  color: var(--sub); text-decoration: none; transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--strong); }
+.nav-contact {
+  font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase;
+  color: var(--strong); text-decoration: none;
+  border-bottom: 1px solid var(--strong); padding-bottom: 2px;
+}
+
+/* HERO */
+.hero {
+  min-height: 100vh; display: flex; flex-direction: column;
+  justify-content: flex-end; padding: 0 48px 80px;
+  position: relative; overflow: hidden;
+}
+.hero-bg-text {
+  position: absolute; top: 50%; left: -20px;
+  transform: translateY(-50%);
+  font-family: 'DM Serif Display', serif;
+  font-size: clamp(120px, 22vw, 320px);
+  color: var(--border); white-space: nowrap;
+  pointer-events: none; line-height: 1; opacity: 0.5;
+  letter-spacing: -0.02em;
+}
+.hero-eyebrow {
+  font-size: 10px; letter-spacing: 0.4em; text-transform: uppercase;
+  color: var(--sub); margin-bottom: 24px;
+  opacity: 0; animation: fadeUp 1s 0.3s forwards;
+}
+.hero-title {
+  font-family: 'DM Serif Display', serif;
+  font-size: clamp(48px, 9vw, 120px);
+  line-height: 1.02; letter-spacing: -0.02em;
+  color: var(--strong); max-width: 900px;
+  opacity: 0; animation: fadeUp 1s 0.5s forwards;
+}
+.hero-title em { font-style: italic; color: var(--sub); }
+.hero-bottom {
+  display: flex; align-items: flex-end;
+  justify-content: space-between; margin-top: 64px;
+  opacity: 0; animation: fadeUp 1s 0.8s forwards;
+}
+.hero-desc {
+  max-width: 360px; font-size: 14px; line-height: 1.9;
+  color: var(--sub); font-weight: 300;
+}
+.hero-scroll {
+  display: flex; flex-direction: column; align-items: center;
+  gap: 12px; font-size: 9px; letter-spacing: 0.3em;
+  text-transform: uppercase; color: var(--sub);
+}
+.hero-scroll-line {
+  width: 1px; height: 60px; background: var(--border);
+  position: relative; overflow: hidden;
+}
+.hero-scroll-line::after {
+  content: ''; position: absolute; top: -100%; left: 0;
+  width: 100%; height: 100%; background: var(--main);
+  animation: scrollLine 2s 1.5s infinite;
+}
+@keyframes scrollLine { 0% { top: -100%; } 100% { top: 100%; } }
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* MARQUEE */
+.marquee-section {
+  border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+  padding: 16px 0; overflow: hidden; white-space: nowrap;
+}
+.marquee-track { display: inline-flex; animation: marquee 20s linear infinite; }
+.marquee-item {
+  font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase;
+  color: var(--sub); padding: 0 48px;
+}
+.marquee-dot { color: var(--border); }
+@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+/* SECTION BASE */
+section { padding: 120px 48px; }
+.section-label {
+  font-size: 9px; letter-spacing: 0.4em; text-transform: uppercase;
+  color: var(--sub); margin-bottom: 64px;
+  display: flex; align-items: center; gap: 16px;
+}
+.section-label::before {
+  content: ''; width: 32px; height: 1px; background: var(--border);
+}
+
+/* ABOUT */
+.about { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; }
+.about-heading {
+  font-family: 'DM Serif Display', serif;
+  font-size: clamp(36px, 5vw, 64px); line-height: 1.1;
+  letter-spacing: -0.02em; color: var(--strong); margin-bottom: 40px;
+}
+.about-heading em { font-style: italic; color: var(--sub); }
+.about-body { font-size: 14px; line-height: 2; color: var(--sub); max-width: 400px; }
+.about-right { padding-top: 120px; }
+.about-stat { padding: 40px 0; border-top: 1px solid var(--border); }
+.about-stat:last-child { border-bottom: 1px solid var(--border); }
+.about-stat-num {
+  font-family: 'DM Serif Display', serif; font-size: 56px;
+  letter-spacing: -0.03em; color: var(--strong); line-height: 1; margin-bottom: 8px;
+}
+.about-stat-num span { font-size: 24px; }
+.about-stat-label { font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--sub); }
+
+/* SERVICES */
+.service-section { background: var(--white); }
+.service-heading {
+  font-family: 'DM Serif Display', serif;
+  font-size: clamp(36px, 5vw, 72px); line-height: 1.1;
+  letter-spacing: -0.02em; color: var(--strong); margin-bottom: 80px;
+}
+.service-heading em { font-style: italic; color: var(--sub); }
+.service-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--border); }
+.service-card {
+  background: var(--white); padding: 48px 40px;
+  transition: background 0.3s;
+}
+.service-card:hover { background: var(--bg); }
+.service-num {
+  font-family: 'DM Serif Display', serif; font-size: 48px;
+  color: var(--border); line-height: 1; margin-bottom: 32px;
+}
+.service-title {
+  font-size: 18px; font-weight: 400; letter-spacing: 0.02em;
+  color: var(--strong); margin-bottom: 16px;
+}
+.service-body { font-size: 13px; line-height: 1.9; color: var(--sub); margin-bottom: 32px; }
+.service-arrow {
+  font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase;
+  color: var(--main); text-decoration: none;
+  border-bottom: 1px solid var(--border); padding-bottom: 2px;
+  transition: border-color 0.2s;
+}
+.service-arrow:hover { border-color: var(--main); }
+
+/* NEWS */
+.news-header { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 48px; }
+.news-heading {
+  font-family: 'DM Serif Display', serif; font-size: clamp(48px, 8vw, 96px);
+  letter-spacing: -0.03em; color: var(--strong); line-height: 1;
+}
+.news-all {
+  font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase;
+  color: var(--sub); text-decoration: none; transition: color 0.2s;
+}
+.news-all:hover { color: var(--strong); }
+.news-list { list-style: none; }
+.news-item {
+  display: grid; grid-template-columns: 120px 100px 1fr 24px;
+  align-items: center; gap: 24px; padding: 24px 0;
+  border-top: 1px solid var(--border); text-decoration: none;
+  color: var(--main); transition: background 0.2s;
+}
+.news-item:last-child { border-bottom: 1px solid var(--border); }
+.news-date { font-size: 12px; color: var(--sub); letter-spacing: 0.05em; }
+.news-cat {
+  font-size: 9px; letter-spacing: 0.25em; text-transform: uppercase;
+  color: var(--sub); border: 1px solid var(--border); padding: 4px 10px;
+  width: fit-content;
+}
+.news-title { font-size: 14px; font-weight: 300; }
+.news-arrow { font-size: 16px; color: var(--sub); text-align: right; }
+
+/* RECRUIT */
+.recruit { display: grid; grid-template-columns: 1fr 1fr; padding: 0; }
+.recruit-left {
+  padding: 120px 48px; border-right: 1px solid var(--border);
+  background: var(--strong); color: var(--white);
+}
+.recruit-left .section-label { color: rgba(255,255,255,0.4); }
+.recruit-left .section-label::before { background: rgba(255,255,255,0.2); }
+.recruit-heading {
+  font-family: 'DM Serif Display', serif;
+  font-size: clamp(36px, 5vw, 64px); line-height: 1.1;
+  letter-spacing: -0.02em; color: var(--white); margin-bottom: 32px;
+}
+.recruit-heading em { font-style: italic; color: var(--sub); }
+.recruit-body { font-size: 14px; line-height: 2; color: rgba(255,255,255,0.5); margin-bottom: 48px; }
+.btn {
+  display: inline-block; font-size: 11px; letter-spacing: 0.2em;
+  text-transform: uppercase; color: var(--white); text-decoration: none;
+  border: 1px solid rgba(255,255,255,0.3); padding: 16px 32px;
+  transition: all 0.3s;
+}
+.btn:hover { background: var(--white); color: var(--strong); }
+.recruit-right { padding: 120px 48px; }
+.recruit-positions { list-style: none; }
+.recruit-pos {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 28px 0; border-top: 1px solid var(--border);
+  font-size: 15px; font-weight: 300;
+}
+.recruit-pos:last-child { border-bottom: 1px solid var(--border); }
+.recruit-pos-tag {
+  font-size: 9px; letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--sub); border: 1px solid var(--border); padding: 4px 10px;
+}
+
+/* CONTACT */
+.contact-section {
+  background: var(--strong); position: relative;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  min-height: 60vh; text-align: center;
+}
+.contact-label {
+  font-size: 10px; letter-spacing: 0.4em; text-transform: uppercase;
+  color: rgba(255,255,255,0.4); margin-bottom: 32px;
+}
+.contact-heading {
+  font-family: 'DM Serif Display', serif;
+  font-size: clamp(48px, 9vw, 120px); line-height: 1.02;
+  letter-spacing: -0.02em; color: var(--white); margin-bottom: 56px;
+}
+.contact-heading em { font-style: italic; color: var(--sub); }
+.contact-btn {
+  display: inline-block; font-size: 11px; letter-spacing: 0.25em;
+  text-transform: uppercase; color: var(--white); text-decoration: none;
+  border: 1px solid rgba(255,255,255,0.3); padding: 20px 48px;
+  transition: all 0.3s;
+}
+.contact-btn:hover { background: var(--white); color: var(--strong); }
+
+/* FOOTER */
+footer {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 32px 48px; border-top: 1px solid var(--border);
+  flex-wrap: wrap; gap: 16px;
+}
+.footer-logo {
+  font-family: 'DM Serif Display', serif; font-size: 16px;
+  color: var(--strong); text-decoration: none; letter-spacing: 0.04em;
+}
+.footer-nav { display: flex; gap: 32px; list-style: none; }
+.footer-nav a {
+  font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase;
+  color: var(--sub); text-decoration: none; transition: color 0.2s;
+}
+.footer-nav a:hover { color: var(--strong); }
+.footer-copy { font-size: 11px; color: var(--sub); }
+
+/* REVEAL */
+.reveal {
+  opacity: 0; transform: translateY(24px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+/* MOBILE */
+@media (max-width: 768px) {
+  nav { padding: 20px 24px; }
+  .nav-links { display: none; }
+  section { padding: 80px 24px; }
+  .hero { padding: 0 24px 64px; }
+  .hero-bg-text { font-size: 80px; }
+  .about { grid-template-columns: 1fr; gap: 40px; }
+  .about-right { padding-top: 0; }
+  .service-grid { grid-template-columns: 1fr; }
+  .news-item { grid-template-columns: 1fr; gap: 8px; }
+  .news-cat, .news-arrow { display: none; }
+  .recruit { grid-template-columns: 1fr; }
+  .recruit-left { border-right: none; border-bottom: 1px solid var(--border); padding: 64px 24px; }
+  .recruit-right { padding: 64px 24px; }
+  footer { flex-direction: column; gap: 24px; text-align: center; padding: 40px 24px; }
+  .footer-nav { flex-wrap: wrap; justify-content: center; }
+}
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<nav>
+  <a href="index.html" class="nav-logo">Forma.</a>
+  <ul class="nav-links">
+    <li><a href="about.html">About</a></li>
+    <li><a href="services.html">Services</a></li>
+    <li><a href="works.html">Works</a></li>
+    <li><a href="news.html">News</a></li>
+    <li><a href="careers.html">Careers</a></li>
+  </ul>
+  <a href="contact.html" class="nav-contact">Contact</a>
+</nav>
+
+<section class="hero">
+  <div class="hero-bg-text">Forma</div>
+  <div class="hero-eyebrow">Strategy · Design · Technology</div>
+  <h1 class="hero-title">
+    We shape brands<br>
+    that <em>endure.</em>
+  </h1>
+  <div class="hero-bottom">
+    <p class="hero-desc">
+      Forma is a creative studio helping ambitious companies
+      define their identity, build digital products, and
+      communicate with clarity and intention.
+    </p>
+    <div class="hero-scroll">
+      <div class="hero-scroll-line"></div>
+      Scroll
+    </div>
+  </div>
+</section>
+
+<div class="marquee-section">
+  <div class="marquee-track">
+    <span class="marquee-item">Brand Strategy</span><span class="marquee-dot">—</span>
+    <span class="marquee-item">UI Design</span><span class="marquee-dot">—</span>
+    <span class="marquee-item">Web Development</span><span class="marquee-dot">—</span>
+    <span class="marquee-item">Motion</span><span class="marquee-dot">—</span>
+    <span class="marquee-item">Identity</span><span class="marquee-dot">—</span>
+    <span class="marquee-item">Digital Products</span><span class="marquee-dot">—</span>
+    <span class="marquee-item">Copywriting</span><span class="marquee-dot">—</span>
+    <span class="marquee-item">200+ Clients</span><span class="marquee-dot">—</span>
+    <span class="marquee-item">Brand Strategy</span><span class="marquee-dot">—</span>
+    <span class="marquee-item">UI Design</span><span class="marquee-dot">—</span>
+    <span class="marquee-item">Web Development</span><span class="marquee-dot">—</span>
+    <span class="marquee-item">Motion</span><span class="marquee-dot">—</span>
+    <span class="marquee-item">Identity</span><span class="marquee-dot">—</span>
+    <span class="marquee-item">Digital Products</span><span class="marquee-dot">—</span>
+    <span class="marquee-item">Copywriting</span><span class="marquee-dot">—</span>
+    <span class="marquee-item">200+ Clients</span><span class="marquee-dot">—</span>
+  </div>
+</div>
+
+<section id="about">
+  <div class="section-label">About Us</div>
+  <div class="about">
+    <div class="about-left reveal">
+      <h2 class="about-heading">
+        Design with<br>
+        purpose.<br>
+        <em>Built to last.</em>
+      </h2>
+      <p class="about-body">
+        Forma Studio is an independent creative agency specialising in brand
+        identity and digital experience. We work with founders, startups, and
+        established companies who believe that design is a strategic advantage —
+        not a cosmetic layer. Our process is rigorous, our output is precise.
+      </p>
+    </div>
+    <div class="about-right reveal">
+      <div class="about-stat">
+        <div class="about-stat-num">200<span>+</span></div>
+        <div class="about-stat-label">Clients Served</div>
+      </div>
+      <div class="about-stat">
+        <div class="about-stat-num">8<span>yrs</span></div>
+        <div class="about-stat-label">Years of Experience</div>
+      </div>
+      <div class="about-stat">
+        <div class="about-stat-num">98<span>%</span></div>
+        <div class="about-stat-label">Client Satisfaction</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="service" class="service-section">
+  <div class="section-label">Services</div>
+  <h2 class="service-heading reveal">
+    Everything you need<br>
+    to <em>stand out.</em>
+  </h2>
+  <div class="service-grid">
+    <div class="service-card reveal">
+      <div class="service-num">01</div>
+      <h3 class="service-title">Brand Identity</h3>
+      <p class="service-body">Logo, colour, typography, and visual language — designed as a cohesive system that communicates who you are before you say a word.</p>
+      <a href="services.html" class="service-arrow">Learn more →</a>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-num">02</div>
+      <h3 class="service-title">Web Design & Dev</h3>
+      <p class="service-body">Performant, accessible websites and web applications built with modern technology and obsessive attention to interaction detail.</p>
+      <a href="services.html" class="service-arrow">Learn more →</a>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-num">03</div>
+      <h3 class="service-title">Digital Strategy</h3>
+      <p class="service-body">Research-backed positioning, messaging frameworks, and go-to-market strategy that gives your brand a clear and defensible place in the market.</p>
+      <a href="services.html" class="service-arrow">Learn more →</a>
+    </div>
+  </div>
+</section>
+
+<section id="news">
+  <div class="section-label">News</div>
+  <div class="news-header reveal">
+    <h2 class="news-heading">Latest</h2>
+    <a href="news.html" class="news-all">View all</a>
+  </div>
+  <ul class="news-list">
+    <li><a href="news-single.html" class="news-item reveal">
+      <span class="news-date">2026.04.10</span>
+      <span class="news-cat">Award</span>
+      <span class="news-title">Forma wins Brand Identity of the Year at the Design Week Awards</span>
+      <span class="news-arrow">→</span>
+    </a></li>
+    <li><a href="news-single.html" class="news-item reveal">
+      <span class="news-date">2026.03.22</span>
+      <span class="news-cat">Work</span>
+      <span class="news-title">New case study: Repositioning a legacy finance brand for the next generation</span>
+      <span class="news-arrow">→</span>
+    </a></li>
+    <li><a href="news-single.html" class="news-item reveal">
+      <span class="news-date">2026.02.14</span>
+      <span class="news-cat">Press</span>
+      <span class="news-title">Forma featured in Offscreen Magazine Issue 18</span>
+      <span class="news-arrow">→</span>
+    </a></li>
+    <li><a href="news-single.html" class="news-item reveal">
+      <span class="news-date">2026.01.05</span>
+      <span class="news-cat">Studio</span>
+      <span class="news-title">We are hiring — Senior Designer and Front-end Developer positions open</span>
+      <span class="news-arrow">→</span>
+    </a></li>
+  </ul>
+</section>
+
+<section id="recruit" class="recruit">
+  <div class="recruit-left reveal">
+    <div class="section-label">Careers</div>
+    <h2 class="recruit-heading">
+      Join a team<br>
+      that cares<br>
+      <em>deeply.</em>
+    </h2>
+    <p class="recruit-body">
+      We are a small, senior team that moves fast without cutting corners.
+      If you believe craft matters and want to do the best work of your career,
+      we would love to hear from you.
+    </p>
+    <a href="careers.html" class="btn">See open roles →</a>
+  </div>
+  <div class="recruit-right reveal">
+    <ul class="recruit-positions">
+      <li class="recruit-pos">
+        <span>Senior Brand Designer</span>
+        <span class="recruit-pos-tag">Full-time</span>
+      </li>
+      <li class="recruit-pos">
+        <span>Front-end Developer</span>
+        <span class="recruit-pos-tag">Full-time</span>
+      </li>
+      <li class="recruit-pos">
+        <span>Strategy Director</span>
+        <span class="recruit-pos-tag">Full-time</span>
+      </li>
+      <li class="recruit-pos">
+        <span>Project Manager</span>
+        <span class="recruit-pos-tag">Part-time</span>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section id="contact" class="contact-section">
+  <div class="contact-label reveal">Ready to start a project?</div>
+  <h2 class="contact-heading reveal">
+    Let's make<br>
+    something<br>
+    <em>great.</em>
+  </h2>
+  <a href="contact.html" class="contact-btn reveal">Get in touch →</a>
+</section>
+
+<footer>
+  <a href="index.html" class="footer-logo">Forma.</a>
+  <ul class="footer-nav">
+    <li><a href="about.html">About</a></li>
+    <li><a href="services.html">Services</a></li>
+    <li><a href="works.html">Works</a></li>
+    <li><a href="news.html">News</a></li>
+    <li><a href="careers.html">Careers</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+  <p class="footer-copy">© 2026 Forma Studio. All rights reserved.</p>
+</footer>
+
+<script>
+const cursor = document.getElementById('cursor');
+const ring = document.getElementById('cursorRing');
+let mx = 0, my = 0, rx = 0, ry = 0;
+
+// Nav scroll
+const nav = document.querySelector('nav');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 40);
+});
+document.addEventListener('mousemove', e => {
+  mx = e.clientX; my = e.clientY;
+  cursor.style.left = mx + 'px'; cursor.style.top = my + 'px';
+});
+function animRing() {
+  rx += (mx - rx) * 0.12; ry += (my - ry) * 0.12;
+  ring.style.left = rx + 'px'; ring.style.top = ry + 'px';
+  requestAnimationFrame(animRing);
+}
+animRing();
+document.querySelectorAll('a, button').forEach(el => {
+  el.addEventListener('mouseenter', () => {
+    cursor.style.width = '16px'; cursor.style.height = '16px';
+    ring.style.width = '48px'; ring.style.height = '48px';
+  });
+  el.addEventListener('mouseleave', () => {
+    cursor.style.width = '8px'; cursor.style.height = '8px';
+    ring.style.width = '32px'; ring.style.height = '32px';
+  });
+});
+const reveals = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver(entries => {
+  entries.forEach((e, i) => {
+    if (e.isIntersecting) {
+      setTimeout(() => e.target.classList.add('visible'), i * 80);
+      observer.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.1 });
+reveals.forEach(el => observer.observe(el));
+</script>
+</body>
+</html>

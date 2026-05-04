@@ -1,0 +1,5 @@
+<svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+  <rect width="400" height="400" fill="#E8E4DE"/>
+  <circle cx="200" cy="155" r="70" fill="#D6D2CC"/>
+  <ellipse cx="200" cy="370" rx="110" ry="80" fill="#D6D2CC"/>
+</svg>

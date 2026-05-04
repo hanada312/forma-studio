@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact — Forma Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,200;0,300;0,400;0,500;1,200;1,300&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F0EEE9;--border:#D6D2CC;--sub:#8A8480;--main:#2C2A28;--strong:#111010;--white:#FDFCFB;}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--main);font-family:'DM Sans',sans-serif;font-weight:300;overflow-x:hidden;cursor:none;}
+.cursor{position:fixed;width:8px;height:8px;background:var(--strong);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:width 0.2s,height 0.2s;}
+.cursor-ring{position:fixed;width:32px;height:32px;border:1px solid var(--main);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:all 0.12s ease;opacity:0.5;}
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:24px 48px;background:rgba(17,16,16,0.7);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-bottom:1px solid rgba(255,255,255,0.08);transition:background 0.4s ease;}nav.scrolled{background:rgba(240,238,233,0.88);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-bottom:1px solid rgba(214,210,204,0.6);}
+.nav-logo{font-family:'DM Serif Display',serif;font-size:18px;letter-spacing:0.04em;color:var(--white);text-decoration:none;transition:color 0.4s;}
+.nav-links{display:flex;gap:36px;list-style:none;}
+.nav-links a{font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:rgba(255,255,255,0.5);text-decoration:none;transition:color 0.2s;}
+.nav-links a:hover,.nav-links a.active{color:var(--white);}
+.nav-contact{font-size:11px;letter-spacing:0.15em;text-transform:uppercase;color:var(--white);text-decoration:none;border-bottom:1px solid rgba(255,255,255,0.4);padding-bottom:2px;transition:border-color 0.2s;}
+.nav-contact:hover{border-color:var(--white);}
+/* スクロール後（右側の明るい背景に合わせて暗くする） */
+nav.scrolled .nav-logo{color:var(--strong);}
+nav.scrolled .nav-links a{color:var(--sub);}
+nav.scrolled .nav-links a:hover{color:var(--strong);}
+nav.scrolled .nav-contact{color:var(--strong);border-bottom-color:var(--strong);}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:translateY(0);}}
+
+/* CONTACT LAYOUT */
+.contact-layout{display:grid;grid-template-columns:1fr 1fr;min-height:100vh;}
+.contact-left{background:var(--strong);padding:160px 64px 80px;display:flex;flex-direction:column;justify-content:space-between;}
+.contact-left-top{}
+.contact-eyebrow{font-size:10px;letter-spacing:0.4em;text-transform:uppercase;color:rgba(255,255,255,0.4);margin-bottom:32px;opacity:0;animation:fadeUp 1s 0.3s forwards;}
+.contact-heading{font-family:'DM Serif Display',serif;font-size:clamp(48px,7vw,96px);line-height:1.02;letter-spacing:-0.02em;color:var(--white);opacity:0;animation:fadeUp 1s 0.5s forwards;}
+.contact-heading em{font-style:italic;color:var(--sub);}
+.contact-info{opacity:0;animation:fadeUp 1s 0.7s forwards;}
+.contact-info-item{padding:24px 0;border-top:1px solid rgba(255,255,255,0.1);}
+.contact-info-item:last-child{border-bottom:1px solid rgba(255,255,255,0.1);}
+.contact-info-label{font-size:9px;letter-spacing:0.3em;text-transform:uppercase;color:rgba(255,255,255,0.3);margin-bottom:8px;}
+.contact-info-value{font-size:15px;color:var(--white);}
+.contact-info-value a{color:var(--white);text-decoration:none;transition:opacity 0.2s;}
+.contact-info-value a:hover{opacity:0.6;}
+
+/* FORM */
+.contact-right{padding:160px 64px 80px;display:flex;flex-direction:column;justify-content:center;}
+.form-heading{font-family:'DM Serif Display',serif;font-size:32px;letter-spacing:-0.02em;color:var(--strong);margin-bottom:48px;}
+.form-group{margin-bottom:32px;}
+.form-label{font-size:9px;letter-spacing:0.3em;text-transform:uppercase;color:var(--sub);display:block;margin-bottom:12px;}
+.form-input,.form-textarea,.form-select{width:100%;background:none;border:none;border-bottom:1px solid var(--border);padding:16px 0;font-family:'DM Sans',sans-serif;font-size:15px;font-weight:300;color:var(--main);outline:none;transition:border-color 0.2s;appearance:none;}
+.form-input:focus,.form-textarea:focus,.form-select:focus{border-color:var(--main);}
+.form-input::placeholder,.form-textarea::placeholder{color:var(--border);}
+.form-textarea{resize:none;height:120px;}
+.form-select{cursor:none;}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:32px;}
+.form-submit{display:inline-block;font-size:11px;letter-spacing:0.25em;text-transform:uppercase;color:var(--white);background:var(--strong);border:1px solid var(--strong);padding:20px 48px;cursor:none;transition:all 0.3s;margin-top:16px;}
+.form-submit:hover{background:none;color:var(--strong);}
+
+footer{display:flex;justify-content:space-between;align-items:center;padding:32px 48px;border-top:1px solid var(--border);flex-wrap:wrap;gap:16px;}
+.footer-logo{font-family:'DM Serif Display',serif;font-size:16px;color:var(--strong);text-decoration:none;letter-spacing:0.04em;}
+.footer-nav{display:flex;gap:32px;list-style:none;}
+.footer-nav a{font-size:11px;letter-spacing:0.15em;text-transform:uppercase;color:var(--sub);text-decoration:none;transition:color 0.2s;}
+.footer-nav a:hover{color:var(--strong);}
+.footer-copy{font-size:11px;color:var(--sub);}
+@media(max-width:768px){
+  nav{padding:20px 24px;}.nav-links{display:none;}
+  .contact-layout{grid-template-columns:1fr;}
+  .contact-left{padding:120px 24px 64px;}
+  .contact-right{padding:64px 24px;}
+  .form-row{grid-template-columns:1fr;}
+  footer{flex-direction:column;gap:24px;text-align:center;padding:40px 24px;}
+  .footer-nav{flex-wrap:wrap;justify-content:center;}
+}
+</style>
+</head>
+<body>
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+<nav>
+  <a href="index.html" class="nav-logo">Forma.</a>
+  <ul class="nav-links">
+    <li><a href="about.html">About</a></li>
+    <li><a href="services.html">Services</a></li>
+    <li><a href="works.html">Works</a></li>
+    <li><a href="news.html">News</a></li>
+    <li><a href="careers.html">Careers</a></li>
+  </ul>
+  <a href="contact.html" class="nav-contact">Contact</a>
+</nav>
+
+<div class="contact-layout">
+  <div class="contact-left">
+    <div class="contact-left-top">
+      <div class="contact-eyebrow">Get in touch</div>
+      <h1 class="contact-heading">Let's talk<br>about your<br><em>project.</em></h1>
+    </div>
+    <div class="contact-info">
+      <div class="contact-info-item">
+        <div class="contact-info-label">Email</div>
+        <div class="contact-info-value"><a href="mailto:hello@formastudio.co">hello@formastudio.co</a></div>
+      </div>
+      <div class="contact-info-item">
+        <div class="contact-info-label">New Business</div>
+        <div class="contact-info-value"><a href="mailto:work@formastudio.co">work@formastudio.co</a></div>
+      </div>
+      <div class="contact-info-item">
+        <div class="contact-info-label">Location</div>
+        <div class="contact-info-value">London, United Kingdom</div>
+      </div>
+      <div class="contact-info-item">
+        <div class="contact-info-label">Social</div>
+        <div class="contact-info-value">
+          <a href="#">Instagram</a> &nbsp;·&nbsp;
+          <a href="#">LinkedIn</a> &nbsp;·&nbsp;
+          <a href="#">Twitter</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="contact-right">
+    <h2 class="form-heading">Tell us about your project</h2>
+    <form action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">First name</label>
+          <input type="text" name="first_name" class="form-input" placeholder="Eleanor">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Last name</label>
+          <input type="text" name="last_name" class="form-input" placeholder="Shaw">
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Email address</label>
+        <input type="email" name="email" class="form-input" placeholder="hello@yourcompany.com">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Company</label>
+        <input type="text" name="company" class="form-input" placeholder="Your company name">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Service interested in</label>
+        <select name="service" class="form-select">
+          <option value="">Select a service</option>
+          <option>Brand Identity</option>
+          <option>Web Design & Development</option>
+          <option>Digital Strategy</option>
+          <option>Motion & Film</option>
+          <option>Not sure yet</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Tell us about your project</label>
+        <textarea name="message" class="form-textarea" placeholder="What are you working on? What's the challenge you're trying to solve?"></textarea>
+      </div>
+      <input type="hidden" name="_subject" value="New enquiry from Forma Studio website">
+      <input type="text" name="_gotcha" style="display:none">
+      <button type="submit" class="form-submit">Send message →</button>
+    </form>
+  </div>
+</div>
+
+<footer>
+  <a href="index.html" class="footer-logo">Forma.</a>
+  <ul class="footer-nav">
+    <li><a href="about.html">About</a></li>
+    <li><a href="services.html">Services</a></li>
+    <li><a href="works.html">Works</a></li>
+    <li><a href="news.html">News</a></li>
+    <li><a href="careers.html">Careers</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+  <p class="footer-copy">© 2026 Forma Studio. All rights reserved.</p>
+</footer>
+<script>
+const nav=document.querySelector('nav');window.addEventListener('scroll',()=>{nav.classList.toggle('scrolled',window.scrollY>40);});const cursor=document.getElementById('cursor'),ring=document.getElementById('cursorRing');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cursor.style.left=mx+'px';cursor.style.top=my+'px';});
+function animRing(){rx+=(mx-rx)*0.12;ry+=(my-ry)*0.12;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(animRing);}
+animRing();
+document.querySelectorAll('a,button,input,select,textarea').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{cursor.style.width='16px';cursor.style.height='16px';ring.style.width='48px';ring.style.height='48px';});
+  el.addEventListener('mouseleave',()=>{cursor.style.width='8px';cursor.style.height='8px';ring.style.width='32px';ring.style.height='32px';});
+});
+</script>
+</body>
+</html>

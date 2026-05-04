@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Careers — Forma Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,200;0,300;0,400;0,500;1,200;1,300&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F0EEE9;--border:#D6D2CC;--sub:#8A8480;--main:#2C2A28;--strong:#111010;--white:#FDFCFB;}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--main);font-family:'DM Sans',sans-serif;font-weight:300;overflow-x:hidden;cursor:none;}
+.cursor{position:fixed;width:8px;height:8px;background:var(--strong);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:width 0.2s,height 0.2s;}
+.cursor-ring{position:fixed;width:32px;height:32px;border:1px solid var(--main);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:all 0.12s ease;opacity:0.5;}
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:24px 48px;background:rgba(240,238,233,0);backdrop-filter:blur(0px);-webkit-backdrop-filter:blur(0px);border-bottom:1px solid transparent;transition:background 0.4s ease,backdrop-filter 0.4s ease,border-color 0.4s ease;}nav.scrolled{background:rgba(240,238,233,0.88);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-bottom:1px solid rgba(214,210,204,0.6);}
+.nav-logo{font-family:'DM Serif Display',serif;font-size:18px;letter-spacing:0.04em;color:var(--strong);text-decoration:none;}
+.nav-links{display:flex;gap:36px;list-style:none;}
+.nav-links a{font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:var(--sub);text-decoration:none;transition:color 0.2s;}
+.nav-links a:hover,.nav-links a.active{color:var(--strong);}
+.nav-contact{font-size:11px;letter-spacing:0.15em;text-transform:uppercase;color:var(--strong);text-decoration:none;border-bottom:1px solid var(--strong);padding-bottom:2px;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:translateY(0);}}
+.page-hero{padding:160px 48px 80px;border-bottom:1px solid var(--border);display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:end;}
+.page-eyebrow{font-size:10px;letter-spacing:0.4em;text-transform:uppercase;color:var(--sub);margin-bottom:24px;opacity:0;animation:fadeUp 1s 0.3s forwards;}
+.page-title{font-family:'DM Serif Display',serif;font-size:clamp(56px,10vw,140px);line-height:1;letter-spacing:-0.03em;color:var(--strong);opacity:0;animation:fadeUp 1s 0.5s forwards;}
+.page-title em{font-style:italic;color:var(--sub);}
+.page-hero-right{opacity:0;animation:fadeUp 1s 0.7s forwards;}
+.page-hero-desc{font-size:16px;line-height:2;color:var(--sub);max-width:440px;}
+
+/* PERKS */
+.perks-section{padding:120px 48px;background:var(--white);}
+.section-label{font-size:9px;letter-spacing:0.4em;text-transform:uppercase;color:var(--sub);margin-bottom:64px;display:flex;align-items:center;gap:16px;}
+.section-label::before{content:'';width:32px;height:1px;background:var(--border);}
+.perks-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);}
+.perk-item{background:var(--white);padding:40px 32px;}
+.perk-icon{font-size:28px;margin-bottom:20px;}
+.perk-title{font-size:16px;font-weight:400;color:var(--strong);margin-bottom:12px;}
+.perk-body{font-size:13px;line-height:1.9;color:var(--sub);}
+
+/* ROLES */
+.roles-section{padding:0 48px 120px;}
+.roles-heading{font-family:'DM Serif Display',serif;font-size:clamp(32px,5vw,56px);letter-spacing:-0.02em;color:var(--strong);margin:80px 0 48px;}
+.roles-heading em{font-style:italic;color:var(--sub);}
+.role-item{display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:32px;padding:32px 0;border-top:1px solid var(--border);text-decoration:none;color:var(--main);transition:background 0.2s;}
+.role-item:last-child{border-bottom:1px solid var(--border);}
+.role-title{font-size:20px;font-weight:300;color:var(--strong);}
+.role-dept{font-size:11px;letter-spacing:0.15em;text-transform:uppercase;color:var(--sub);}
+.role-type{font-size:9px;letter-spacing:0.2em;text-transform:uppercase;color:var(--sub);border:1px solid var(--border);padding:6px 14px;}
+.role-arrow{font-size:18px;color:var(--sub);transition:color 0.2s;}
+.role-item:hover .role-arrow{color:var(--strong);}
+
+/* NO ROLES */
+.no-role{padding:64px 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border);}
+.no-role-heading{font-family:'DM Serif Display',serif;font-size:28px;letter-spacing:-0.01em;color:var(--strong);margin-bottom:16px;}
+.no-role-body{font-size:14px;line-height:1.9;color:var(--sub);max-width:480px;margin-bottom:32px;}
+.no-role-link{font-size:11px;letter-spacing:0.2em;text-transform:uppercase;color:var(--strong);text-decoration:none;border-bottom:1px solid var(--strong);padding-bottom:2px;}
+
+footer{display:flex;justify-content:space-between;align-items:center;padding:32px 48px;border-top:1px solid var(--border);flex-wrap:wrap;gap:16px;}
+.footer-logo{font-family:'DM Serif Display',serif;font-size:16px;color:var(--strong);text-decoration:none;letter-spacing:0.04em;}
+.footer-nav{display:flex;gap:32px;list-style:none;}
+.footer-nav a{font-size:11px;letter-spacing:0.15em;text-transform:uppercase;color:var(--sub);text-decoration:none;transition:color 0.2s;}
+.footer-nav a:hover{color:var(--strong);}
+.footer-copy{font-size:11px;color:var(--sub);}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity 0.8s ease,transform 0.8s ease;}
+.reveal.visible{opacity:1;transform:translateY(0);}
+@media(max-width:768px){
+  nav{padding:20px 24px;}.nav-links{display:none;}
+  .page-hero{grid-template-columns:1fr;padding:120px 24px 64px;gap:32px;}
+  .perks-section,.roles-section{padding:80px 24px;}
+  .perks-grid{grid-template-columns:1fr;}
+  .role-item{grid-template-columns:1fr;gap:8px;}
+  .role-type,.role-arrow{display:none;}
+  footer{flex-direction:column;gap:24px;text-align:center;padding:40px 24px;}
+  .footer-nav{flex-wrap:wrap;justify-content:center;}
+}
+</style>
+</head>
+<body>
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+<nav>
+  <a href="index.html" class="nav-logo">Forma.</a>
+  <ul class="nav-links">
+    <li><a href="about.html">About</a></li>
+    <li><a href="services.html">Services</a></li>
+    <li><a href="works.html">Works</a></li>
+    <li><a href="news.html">News</a></li>
+    <li><a href="careers.html" class="active">Careers</a></li>
+  </ul>
+  <a href="contact.html" class="nav-contact">Contact</a>
+</nav>
+
+<div class="page-hero">
+  <div>
+    <div class="page-eyebrow">Join us</div>
+    <h1 class="page-title">Work<br>with <em>us.</em></h1>
+  </div>
+  <div class="page-hero-right">
+    <p class="page-hero-desc">We are a small, senior team that does extraordinary work. If you believe craft matters and want to grow alongside people who care as much as you do, we'd love to hear from you.</p>
+  </div>
+</div>
+
+<div class="perks-section">
+  <div class="section-label">Why Forma</div>
+  <div class="perks-grid">
+    <div class="perk-item reveal">
+      <div class="perk-icon">◎</div>
+      <div class="perk-title">Meaningful work</div>
+      <p class="perk-body">We work with ambitious founders and companies who value design. Every project is an opportunity to do something genuinely excellent.</p>
+    </div>
+    <div class="perk-item reveal">
+      <div class="perk-icon">◈</div>
+      <div class="perk-title">Flexible working</div>
+      <p class="perk-body">Remote-first with optional studio time in London. We care about output, not hours. Work when and where you do your best thinking.</p>
+    </div>
+    <div class="perk-item reveal">
+      <div class="perk-icon">◉</div>
+      <div class="perk-title">Grow fast</div>
+      <p class="perk-body">A small team means real ownership, fast feedback, and genuine responsibility. You will grow more here in a year than at a big agency in three.</p>
+    </div>
+    <div class="perk-item reveal">
+      <div class="perk-icon">□</div>
+      <div class="perk-title">Generous leave</div>
+      <p class="perk-body">35 days paid leave per year including bank holidays. We believe rest makes better work. Take your holidays — all of them.</p>
+    </div>
+    <div class="perk-item reveal">
+      <div class="perk-icon">△</div>
+      <div class="perk-title">Learning budget</div>
+      <p class="perk-body">£1,500 per year for books, courses, conferences, or tools. We invest in your growth because your growth is our growth.</p>
+    </div>
+    <div class="perk-item reveal">
+      <div class="perk-icon">○</div>
+      <div class="perk-title">Equity options</div>
+      <p class="perk-body">Senior hires are eligible for equity. We want the people who build Forma to share in what we are building together.</p>
+    </div>
+  </div>
+</div>
+
+<div class="roles-section">
+  <h2 class="roles-heading reveal">Open <em>roles</em></h2>
+  <a href="contact.html" class="role-item reveal">
+    <div>
+      <div class="role-title">Senior Brand Designer</div>
+      <div class="role-dept">Design</div>
+    </div>
+    <div class="role-type">Full-time</div>
+    <div class="role-arrow">→</div>
+  </a>
+  <a href="contact.html" class="role-item reveal">
+    <div>
+      <div class="role-title">Front-end Developer</div>
+      <div class="role-dept">Technology</div>
+    </div>
+    <div class="role-type">Full-time</div>
+    <div class="role-arrow">→</div>
+  </a>
+  <a href="contact.html" class="role-item reveal">
+    <div>
+      <div class="role-title">Strategy Director</div>
+      <div class="role-dept">Strategy</div>
+    </div>
+    <div class="role-type">Full-time</div>
+    <div class="role-arrow">→</div>
+  </a>
+  <a href="contact.html" class="role-item reveal">
+    <div>
+      <div class="role-title">Project Manager</div>
+      <div class="role-dept">Operations</div>
+    </div>
+    <div class="role-type">Part-time</div>
+    <div class="role-arrow">→</div>
+  </a>
+  <div class="no-role reveal" style="margin-top:48px;">
+    <h3 class="no-role-heading">Don't see the right role?</h3>
+    <p class="no-role-body">We are always interested in hearing from exceptional people, even if there's no open role that fits. Send us your portfolio and a note about what you're looking for.</p>
+    <a href="contact.html" class="no-role-link">Send a speculative application →</a>
+  </div>
+</div>
+
+<footer>
+  <a href="index.html" class="footer-logo">Forma.</a>
+  <ul class="footer-nav">
+    <li><a href="about.html">About</a></li>
+    <li><a href="services.html">Services</a></li>
+    <li><a href="works.html">Works</a></li>
+    <li><a href="news.html">News</a></li>
+    <li><a href="careers.html">Careers</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+  <p class="footer-copy">© 2026 Forma Studio. All rights reserved.</p>
+</footer>
+<script>
+const nav=document.querySelector('nav');window.addEventListener('scroll',()=>{nav.classList.toggle('scrolled',window.scrollY>40);});const cursor=document.getElementById('cursor'),ring=document.getElementById('cursorRing');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cursor.style.left=mx+'px';cursor.style.top=my+'px';});
+function animRing(){rx+=(mx-rx)*0.12;ry+=(my-ry)*0.12;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(animRing);}
+animRing();
+document.querySelectorAll('a,button').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{cursor.style.width='16px';cursor.style.height='16px';ring.style.width='48px';ring.style.height='48px';});
+  el.addEventListener('mouseleave',()=>{cursor.style.width='8px';cursor.style.height='8px';ring.style.width='32px';ring.style.height='32px';});
+});
+const reveals=document.querySelectorAll('.reveal');
+const observer=new IntersectionObserver(entries=>{entries.forEach((e,i)=>{if(e.isIntersecting){setTimeout(()=>e.target.classList.add('visible'),i*80);observer.unobserve(e.target);}});},{threshold:0.1});
+reveals.forEach(el=>observer.observe(el));
+</script>
+</body>
+</html>
